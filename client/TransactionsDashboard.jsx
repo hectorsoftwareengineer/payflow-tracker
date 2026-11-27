@@ -25,6 +25,11 @@ export default function TransactionsDashboard({ token }) {
     fetchTransactions();
   }, [token]);
 
+  async function handleDelete(id) {
+    await fetch(`/api/transactions/${id}`, { method: 'DELETE' });
+    setTransactions(transactions.filter((t) => t.id !== id));
+  }
+
   if (loading) return <p>Loading transactions...</p>;
   if (error) return <p role="alert">{error}</p>;
 
@@ -38,6 +43,7 @@ export default function TransactionsDashboard({ token }) {
             <th>Amount</th>
             <th>Status</th>
             <th>Date</th>
+            <th>Actions</th>
           </tr>
         </thead>
         <tbody>
@@ -53,6 +59,11 @@ export default function TransactionsDashboard({ token }) {
                 </span>
               </td>
               <td>{new Date(tx.created_at).toLocaleDateString()}</td>
+              <td>
+                <button type="button" onClick={() => handleDelete(tx.id)}>
+                  Delete
+                </button>
+              </td>
             </tr>
           ))}
         </tbody>
